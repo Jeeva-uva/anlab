@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large capture / trace files (too big for GitHub)
+*.pcap
+*.pcapng
+*ascii
+
+# ns-3 outputs (optional)
+*.tr
+*.pcap.*

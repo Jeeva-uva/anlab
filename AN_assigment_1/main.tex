@@ -1,0 +1,375 @@
+\documentclass{article}
+
+\usepackage{url,graphicx,tabularx,array,geometry, hyperref}
+\usepackage{listings}
+\usepackage{fullpage}
+\usepackage{fancyvrb}
+% \usepackage{framed}\input{NS3-ANLab01-report-2026}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{float}
+\usepackage{placeins}
+
+\renewcommand{\headrulewidth}{0pt}
+\setcounter{secnumdepth}{0}
+
+\setlength{\parskip}{1ex} %--skip lines between paragraphs
+\setlength{\parindent}{0pt} %--don't indent paragraphs
+\setlength{\headheight}{15.2pt}
+
+\pagestyle{fancy}
+
+\renewcommand{\headrulewidth}{0pt}
+\lhead{  }
+\lfoot{Lab 1: TCP Congestion Control}
+\rfoot{page \thepage\ of \pageref{LastPage}}
+
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\textsc{\huge \bfseries Advanced Networking 2026}\\[1.5cm]
+\textsc{\large Lab \#1: TCP Congestion Control}\\[1.5cm]
+\textsc{\huge Report}\\[1.5cm]
+\textsc{\huge \bfseries GROUP: 13}\\[1.5cm]
+\textsc{\large{\textbf{Authors:}\\ Student1, student1@os3.nl\\ Student2, student2@os3.nl}}
+
+\textsc{\large University of Amsterdam}
+\end{center}
+\end{titlepage}
+
+\subsection{Q1.1 Plot the slow-start threshold (\texttt{SSTH}) as a function of time from 0.0~s to 300.0~s. Then, create a second plot zoomed into an interval where a congestion event or state transition occurs (clearly indicate the chosen time interval). Discuss the observed behavior.}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group6-task1-question1.1.png}
+  \caption{Whole range}
+  \label{fig:1.1-whole}
+\end{subfigure}\hfill
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group6-task1-question1.1-zoomed-ssth.png}
+  \caption{Zoomed}
+  \label{fig:1.1-zoomed}
+\end{subfigure}
+\caption{Slow-start threshold as a function of time}
+\label{fig:1.1}
+\end{figure}
+
+We observed a congestion event at $t = 94\,\text{s}$, where the slow-start threshold (\texttt{SSTHRESH}) increases from approximately $27\,\text{kB}$ to $36.5\,\text{kB}$. This change is consistent with the standard TCP relationship:
+
+\begin{equation}
+    \texttt{ssthresh} \approx \frac{\texttt{bytes\_in\_flight}}{2}.
+\end{equation}
+
+At that moment, the amount of data in flight was about $73\,\text{kB}$, yielding:
+
+\[
+\frac{73\,\text{kB}}{2} \approx 36.5\,\text{kB},
+\]
+
+which matches the observed value.
+
+\FloatBarrier
+
+\subsection{Q1.2 Plot the amount of data in flight (\texttt{INFLIGHT}) and the delivery rate (\texttt{throughput}) as a function of time from 0.0~s to 300.0~s. Discuss the observed behavior.}
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/lab1-group6-task1-question1.2.png}
+    \caption{Evolution of the amount of data in flight (\texttt{INFLIGHT}) over time from $0$ to $300\,\text{s}$.}
+    \label{fig:1.2}
+\end{figure}
+
+The plot shows a rapid increase in \texttt{INFLIGHT} during TCP slow start. After a congestion event, \texttt{INFLIGHT} drops sharply and TCP enters fast recovery, followed by congestion avoidance. This pattern repeats over time and produces a typical sawtooth shape.
+
+\FloatBarrier
+
+\subsection{Q1.3 Plot the congestion window (\texttt{cwnd} as a function of time from 0.0~s to 300.0~s. Discuss the observed growth and reduction patterns.}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{img/lab1-group6-task1-question1.3.png}
+    \caption{Evolution of the congestion window (\texttt{cwnd}) over time from $0$ to $300\,\text{s}$.}
+    \label{fig:1.3}
+\end{figure}
+
+The congestion window (cwnd) initially increases rapidly, indicating TCP slow start as it quickly probes available network capacity. After this phase, cwnd grows more gradually in a linear manner, reflecting congestion avoidance. At several points, cwnd drops sharply (halves), which suggests packet loss or congestion triggering multiplicative decrease. This repeating sawtooth pattern is characteristic of TCP’s AIMD congestion control behavior over time. The observed pattern matched the plot for INFLIGHT data.
+
+\FloatBarrier
+
+\subsection{Q1.4 Identify the points in time at which TCP transitions between slow start, congestion avoidance, and fast retransmit/fast recovery. Using these transition points, fill in Table~\ref{tab:scenario1}. For each event, specify the time, the congestion window before and after the change, the slow-start threshold, the resulting TCP state, and the event that triggered the transition. Include the initial TCP state.}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{|p{2cm}|p{1cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+\hline
+Event & Time (s) & Current CWND (bytes) & Next CWND(bytes) & FlightSize & SSThreshold & New State \\ \hline
+Slow Start (begin) 
+& 0.0 
+& 0 
+& 340 
+& 340 
+& 26320 
+& Slow Start \\ \hline
+
+Loss detected 
+& 1.93
+& 109480 
+& 27206 
+& 27206 
+& 26320 
+& Fast Recovery \\ \hline
+
+Fast Recovery exit (back to CA) 
+& 46 
+& 58000 
+& 58001 
+& 58000 
+& 26320 
+& Congestion Avoidance \\ \hline
+
+Loss detected
+& 93
+& 72441 
+& 63320 
+& 72441 
+& 36220 
+& Fast Recovery \\ \hline
+\end{tabular}
+\caption{TCP congestion control events up to the first sawtooth cycle.}
+\label{tab:scenario1}
+\end{table}
+
+\FloatBarrier
+
+\section{Scenario 2: TCP Performance}
+\label{sec:scenario2}
+
+\subsection{Q1.5 Answer questions~Q1.1--Q1.3 again for this configuration. Compare the resulting plots with those obtained in Scenario~1 and discuss the observed differences.}
+
+\textbf{Experiment A: TCP without SACK}
+
+In this experiment, SACK (Selective Acknowledgment) is disabled to observe TCP behavior without selective acknowledgments.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentA-question1.1.png}
+  \caption{SSTH full range (0-300s)}
+  \label{fig:expA-ssth}
+\end{subfigure}\hfill
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentA-question1.1-zoomed.png}
+  \caption{SSTH zoomed (1.5s-5.0s)}
+  \label{fig:expA-ssth-zoomed}
+\end{subfigure}
+\caption{Experiment A: Slow-start threshold without SACK}
+\label{fig:expA-1.1}
+\end{figure}
+
+From the SSTH plots, the threshold changes at several congestion events. In the zoomed view, congestion events occur early (around 1.9s, 3.3s, and 4.3s). At each event, TCP reduces the threshold, which matches the standard response after loss.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentA-question1.2.png}
+  \caption{InFlight (0-300s)}
+  \label{fig:expA-inflight}
+\end{subfigure}\hfill
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentA-question1.3.png}
+  \caption{CWND (0-300s)}
+  \label{fig:expA-cwnd}
+\end{subfigure}
+\caption{Experiment A: InFlight and CWND without SACK}
+\label{fig:expA-1.2-1.3}
+\end{figure}
+
+The \texttt{INFLIGHT} and \texttt{cwnd} plots show a sawtooth pattern. The window grows until a loss event occurs, then drops and increases again. This cycle repeats throughout the 300 seconds.
+
+\textbf{Comparison with Scenario 1:}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentA-comparison-question1.1.png}
+\caption{SSTH Comparison: Scenario 1 (SACK) vs Experiment A (NoSACK)}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentA-comparison-question1.2.png}
+\caption{InFlight Comparison: Scenario 1 vs Experiment A}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentA-comparison-question1.3.png}
+\caption{CWND Comparison: Scenario 1 vs Experiment A}
+\label{fig:expA-comparison}
+\end{figure}
+
+Compared with Scenario 1, the overall patterns are similar. The main difference is that without SACK, TCP has less information during loss recovery, so recovery can be less efficient.
+
+\FloatBarrier
+
+\subsection{Q1.6 Answer questions~Q1.1--Q1.3 again for this configuration. Compare the results with those from Scenario~1 and Experiment~A, and discuss the impact of packet loss on TCP behavior.}
+
+\textbf{Experiment B: TCP without SACK and with 3\% Packet Loss}
+
+In this experiment, SACK remains disabled and a 3\% random packet loss is introduced to study how loss affects TCP behavior.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentB-question1.1.png}
+  \caption{SSTH full range (0-300s)}
+  \label{fig:expB-ssth}
+\end{subfigure}\hfill
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentB-question1.1-zoomed.png}
+  \caption{SSTH zoomed (0-10s)}
+  \label{fig:expB-ssth-zoomed}
+\end{subfigure}
+\caption{Experiment B: Slow-start threshold with 3\% packet loss}
+\label{fig:expB-1.1}
+\end{figure}
+
+The SSTH plot changes much more frequently in this setting. Because packets are lost often, TCP repeatedly lowers the threshold. The zoomed view shows that loss events occur very frequently.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentB-question1.2.png}
+  \caption{InFlight (0-300s)}
+  \label{fig:expB-inflight}
+\end{subfigure}\hfill
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentB-question1.3.png}
+  \caption{CWND (0-300s)}
+  \label{fig:expB-cwnd}
+\end{subfigure}
+\caption{Experiment B: InFlight and CWND with 3\% packet loss}
+\label{fig:expB-1.2-1.3}
+\end{figure}
+
+The \texttt{INFLIGHT} and \texttt{cwnd} graphs stay low and fluctuate frequently. When losses occur, TCP reduces its sending rate, so the window does not grow as much as in the earlier scenarios.
+
+\textbf{Comparison with Scenario 1 and Experiment A:}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentB-comparison-question1.1.png}
+\caption{SSTH Comparison: Scenario 1 vs Experiment A vs Experiment B}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentB-comparison-question1.2.png}
+\caption{InFlight Comparison: Scenario 1 vs Experiment A vs Experiment B}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentB-comparison-question1.3.png}
+\caption{CWND Comparison: Scenario 1 vs Experiment A vs Experiment B}
+\label{fig:expB-comparison}
+\end{figure}
+
+The comparison shows that packet loss significantly reduces performance. In Scenario 1 and Experiment A, the windows reach higher values, while in Experiment B they remain smaller due to frequent backoff. This happens because TCP treats packet loss as a sign of congestion and reduces its window even when losses are random.
+
+\FloatBarrier
+
+\subsection{Q1.7 Answer Questions~Q1.1--Q1.3 again for this configuration. Compare the results with those from Scenario~1 and discuss how increased RTT affects TCP congestion control.}
+
+\textbf{Experiment C: Increased Round-Trip Time (250ms)}
+
+In this experiment, the round-trip time (RTT) is set to 250ms.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentC-question1.1.png}
+  \caption{SSTH full range (0-300s)}
+  \label{fig:expC-ssth}
+\end{subfigure}\hfill
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentC-question1.1-zoomed.png}
+  \caption{SSTH zoomed (0-30s)}
+  \label{fig:expC-ssth-zoomed}
+\end{subfigure}
+\caption{Experiment C: Slow-start threshold with high RTT (250ms)}
+\label{fig:expC-1.1}
+\end{figure}
+
+The SSTH plot changes less often because the feedback loop is slower. The zoomed view (0-30s) shows that it takes longer for TCP to detect its first congestion event. With a 250ms RTT, increases and reductions in the window happen at a slower pace.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentC-question1.2.png}
+  \caption{InFlight (0-300s)}
+  \label{fig:expC-inflight}
+\end{subfigure}\hfill
+\begin{subfigure}{.48\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{img/lab1-group13-task1-experimentC-question1.3.png}
+  \caption{CWND (0-300s)}
+  \label{fig:expC-cwnd}
+\end{subfigure}
+\caption{Experiment C: InFlight and CWND with high RTT (250ms)}
+\label{fig:expC-1.2-1.3}
+\end{figure}
+
+The \texttt{INFLIGHT} and \texttt{cwnd} plots show wider cycles. Growth is slower because TCP increases its window once per RTT. With a higher RTT, it takes longer to reach larger windows. The peaks can be higher because a larger window is needed to keep more data in flight on a higher-delay path.
+
+\textbf{Comparison with Scenario 1:}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentC-comparison-question1.1.png}
+\caption{SSTH Comparison: Scenario 1 (default RTT) vs Experiment C (250ms RTT)}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentC-comparison-question1.2.png}
+\caption{InFlight Comparison: Scenario 1 vs Experiment C}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{img/lab1-group13-task1-experimentC-comparison-question1.3.png}
+\caption{CWND Comparison: Scenario 1 vs Experiment C}
+\label{fig:expC-comparison}
+\end{figure}
+
+Compared with Scenario 1, Scenario 1 shows more frequent cycles because it reacts faster. Experiment C has fewer but wider cycles due to the higher RTT. Peak window sizes can be larger because a higher RTT requires more data in flight to use the available bandwidth (bandwidth-delay product).
+
+\FloatBarrier
+
+\label{tab:scenario2}
+
+\end{document}

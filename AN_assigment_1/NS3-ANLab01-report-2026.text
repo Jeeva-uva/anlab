@@ -1,0 +1,76 @@
+\documentclass{article}
+
+\usepackage{url,graphicx,tabularx,array,geometry, hyperref}
+\usepackage{listings}
+\usepackage{fullpage}
+\usepackage{fancyvrb}
+\usepackage{framed}\input{NS3-ANLab01-report-2026}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
+\renewcommand{\headrulewidth}{0pt}
+\setcounter{secnumdepth}{0}
+
+\setlength{\parskip}{1ex} %--skip lines between paragraphs
+\setlength{\parindent}{0pt} %--don't indent paragraphs
+\setlength{\headheight}{15.2pt}
+
+\pagestyle{fancy}
+
+\renewcommand{\headrulewidth}{0pt}
+\lhead{  }
+\lfoot{Lab 1: TCP Congestion Control}
+\rfoot{page \thepage\ of \pageref{LastPage}}
+
+\renewcommand{\familydefault}{\sfdefault}
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\textsc{\huge \bfseries Advanced Networking 2026}\\[1.5cm]
+\textsc{\large Lab \#1: TCP Congestion Control}\\[1.5cm]
+\textsc{\huge Report}\\[1.5cm]
+\textsc{\huge \bfseries GROUP: X}\\[1.5cm]
+\textsc{\large{\textbf{Authors:}\\ Student1, student1@os3.nl\\ Student2, student2@os3.nl}}
+
+\textsc{\large University of Amsterdam}
+\end{center}
+\end{titlepage}
+
+\subsection{Q1.1 Plot the slow-start threshold (\texttt{SSTH}) as a function of time from 0.0~s to 300.0~s. Then, create a second plot zoomed into an interval where a congestion event or state transition occurs (clearly indicate the chosen time interval). Discuss the observed behavior.}
+
+\subsection{Q1.2 Plot the amount of data in flight (\texttt{INFLIGHT}) and the delivery rate (\texttt{throughput}) as a function of time from 0.0~s to 300.0~s. Discuss the observed behavior.}
+
+
+\subsection{Q1.3 Plot the congestion window (\texttt{cwnd} as a function of time from 0.0~s to 300.0~s. Discuss the observed growth and reduction patterns.}
+
+\subsection{Q1.4 Identify the points in time at which TCP transitions between slow start, congestion avoidance, and fast retransmit/fast recovery. Using these transition points, fill in Table~\ref{tab:scenario1}. For each event, specify the time, the congestion window before and after the change, the slow-start threshold, the resulting TCP state, and the event that triggered the transition. Include the initial TCP state.}
+
+\begin{table}[h]
+\begin{tabular}{|l|l|l|l|l|l|l|}
+\hline
+Event &Time (s) & Current CWND (bytes) & Next CWND(bytes) & FlightSize & SSThrehold & New State  \\ \hline
+...      &                      &                  &            &            &           &       \\ \hline
+...      &                      &                  &            &            &           &       \\ \hline
+...      &                      &                  &            &            &           &       \\ \hline
+\end{tabular}
+\caption{Tcp Congestion Control}
+\label{tab:scenario1}
+\end{table}
+
+\subsection{Q1.5 Answer questions~Q1.1--Q1.3 again for this configuration. Compare the resulting plots with those obtained in Scenario~1 and discuss the observed differences} ...
+
+
+\end{document}
+% Template for table used in Task 1
+%
+% \begin{table}
+% \begin{tabular}{|c|p{25mm}|p{20mm}|c|c|}
+% \hline Time (s)    & Current CWND (bytes)    & New CWND (bytes)    & New State    & Event \\
+% \hline ...         &              &          &             & \\
+% \hline ...         &              &          &             & \\
+% \hline ...         &              &          &             & \\
+% \hline ...         &              &          &             & \\
+% \hline
+% \end{tabular}
+% \end{table}
